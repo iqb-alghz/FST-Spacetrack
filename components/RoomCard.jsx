@@ -32,27 +32,27 @@ export default function RoomCard({
 
   return (
     <article
-      className={`group flex flex-col justify-between rounded-2xl border border-slate-200 border-t-4 ${meta.accentBorder} bg-white p-5 shadow-2xs hover:shadow-md transition-all`}
+      className={`group flex flex-col justify-between rounded-2xl border border-[#E5E5E5] border-t-4 ${meta.accentBorder} bg-white p-5 shadow-2xs hover:shadow-md transition-all`}
     >
       <div className="space-y-3.5">
         {/* Top row */}
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
+              <span className="font-mono text-lg font-bold tracking-tight text-black">
                 {room.room_code}
               </span>
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
+              <span className="rounded-md bg-[#E5E5E5] px-1.5 py-0.5 text-[11px] font-semibold text-[#14213D]">
                 Lt. {room.floor}
               </span>
             </div>
             {(room.room_name || room.capacity) && (
-              <p className="mt-0.5 text-xs text-slate-500 flex items-center gap-1.5">
+              <p className="mt-0.5 text-xs text-[#14213D]/60 flex items-center gap-1.5">
                 {room.room_name && (
                   <span className="truncate">{room.room_name}</span>
                 )}
                 {room.capacity && (
-                  <span className="inline-flex items-center gap-0.5 shrink-0 text-slate-400">
+                  <span className="inline-flex items-center gap-0.5 shrink-0 text-[#14213D]/40">
                     • <IconUsers className="w-3 h-3" /> {room.capacity}
                   </span>
                 )}
@@ -70,29 +70,29 @@ export default function RoomCard({
 
         {/* Status Body */}
         {room.status === "AVAILABLE" ? (
-          <div className="rounded-xl bg-slate-50/80 border border-slate-100 p-3 space-y-1.5 min-h-[78px] flex flex-col justify-center">
+          <div className="rounded-xl bg-[#E5E5E5]/50 border border-[#E5E5E5] p-3 space-y-1.5 min-h-[78px] flex flex-col justify-center">
             <p className="text-xs font-medium text-emerald-700">
               Siap digunakan untuk perkuliahan
             </p>
             {nextSchedule ? (
-              <p className="text-[11px] text-slate-500 line-clamp-1">
+              <p className="text-[11px] text-[#14213D]/60 line-clamp-1">
                 Jadwal hari ini:{" "}
-                <span className="font-mono font-medium text-slate-700">
+                <span className="font-mono font-medium text-[#14213D]">
                   {formatTimeShort(nextSchedule.start_time)}
                 </span>{" "}
                 {getScheduleCourse(nextSchedule)} (
                 {getScheduleClass(nextSchedule)})
               </p>
             ) : (
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[#14213D]/40">
                 Tidak ada jadwal terikat saat ini
               </p>
             )}
           </div>
         ) : (
-          <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-1.5 min-h-[78px]">
+          <div className={`rounded-xl border p-3 space-y-1.5 min-h-[78px] ${room.status === "LOCKED" ? "bg-[#FCA311]/5 border-[#FCA311]/20" : "bg-[#E5E5E5]/30 border-[#E5E5E5]"}`}>
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold text-slate-900 line-clamp-1">
+              <p className="text-sm font-semibold text-black line-clamp-1">
                 {room.current_course || "Perkuliahan Aktif"}
               </p>
               {remaining && (
@@ -100,7 +100,7 @@ export default function RoomCard({
                   className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold shrink-0 ${
                     remaining.isUrgent
                       ? "bg-rose-100 text-rose-700"
-                      : "bg-amber-100 text-amber-800"
+                      : "bg-[#FCA311]/15 text-[#14213D]"
                   }`}
                 >
                   <IconClock className="w-3 h-3" />
@@ -108,11 +108,11 @@ export default function RoomCard({
                 </span>
               )}
             </div>
-            <div className="flex items-center justify-between text-xs text-slate-600">
-              <span className="rounded bg-white px-1.5 py-0.5 font-medium border border-slate-200/80">
+            <div className="flex items-center justify-between text-xs text-[#14213D]/70">
+              <span className="rounded bg-white px-1.5 py-0.5 font-medium border border-[#E5E5E5]">
                 {room.current_class || "-"}
               </span>
-              <span className="truncate max-w-[140px] text-slate-500">
+              <span className="truncate max-w-[140px] text-[#14213D]/50">
                 {room.locked_by || "-"}
               </span>
             </div>
@@ -121,13 +121,13 @@ export default function RoomCard({
       </div>
 
       {/* Card Footer Actions */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+      <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex items-center gap-2">
         {room.status === "AVAILABLE" ? (
           <>
             <button
               type="button"
               onClick={() => onLockClick(room)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#14213D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#14213D]/90 transition-colors"
             >
               <IconLock className="w-3.5 h-3.5" />
               Kunci Ruang
@@ -135,7 +135,7 @@ export default function RoomCard({
             <button
               type="button"
               onClick={() => onDetailClick(room)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              className="rounded-xl border border-[#E5E5E5] px-3 py-2 text-xs font-semibold text-[#14213D] hover:bg-[#E5E5E5] transition-colors"
             >
               Detail
             </button>
@@ -148,7 +148,7 @@ export default function RoomCard({
                   ? `/verify?token=${encodeURIComponent(verifyToken)}`
                   : "/verify"
               }
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-600 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FCA311] px-3 py-2 text-xs font-semibold text-[#14213D] hover:bg-[#FCA311]/90 transition-colors"
             >
               <IconCamera className="w-3.5 h-3.5" />
               Check-in
@@ -157,7 +157,7 @@ export default function RoomCard({
             <button
               type="button"
               onClick={() => onDetailClick(room)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              className="rounded-xl border border-[#E5E5E5] px-3 py-2 text-xs font-semibold text-[#14213D] hover:bg-[#E5E5E5] transition-colors"
             >
               Detail
             </button>
@@ -166,7 +166,7 @@ export default function RoomCard({
           <button
             type="button"
             onClick={() => onDetailClick(room)}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E5E5] bg-[#E5E5E5]/50 px-3 py-2 text-xs font-semibold text-[#14213D] hover:bg-[#E5E5E5] transition-colors"
           >
             Lihat Detail / Kosongkan
           </button>

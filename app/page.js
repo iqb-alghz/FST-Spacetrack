@@ -394,7 +394,7 @@ export default function DashboardPage() {
   }, [todaySchedules]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#E5E5E5]">
       <Navbar
         demoMode={demoMode}
         lastUpdated={lastUpdated}
@@ -412,7 +412,7 @@ export default function DashboardPage() {
         )}
 
         {apiError && !demoMode && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-[#FCA311] bg-white/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <IconAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
@@ -439,7 +439,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={activateDemoMode}
-              className="shrink-0 rounded-xl bg-amber-900 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-950 transition-colors"
+              className="shrink-0 rounded-xl bg-[#14213D] px-4 py-2 text-xs font-semibold text-white hover:bg-amber-950 transition-colors"
             >
               Aktifkan Mode Simulasi UI
             </button>
@@ -458,14 +458,14 @@ export default function DashboardPage() {
         />
 
         {/* Workspace Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5]">
           <nav className="flex items-center gap-1 -mb-px">
             <button
               type="button"
               onClick={() => setActiveTab("rooms")}
               className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                 activeTab === "rooms"
-                  ? "border-indigo-600 text-indigo-600"
+                  ? "border-[#FCA311] text-[#14213D]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -477,7 +477,7 @@ export default function DashboardPage() {
               onClick={() => setActiveTab("schedules")}
               className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                 activeTab === "schedules"
-                  ? "border-indigo-600 text-indigo-600"
+                  ? "border-[#FCA311] text-[#14213D]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -489,7 +489,7 @@ export default function DashboardPage() {
               onClick={() => setActiveTab("checkins")}
               className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
                 activeTab === "checkins"
-                  ? "border-indigo-600 text-indigo-600"
+                  ? "border-[#FCA311] text-[#14213D]"
                   : "border-transparent text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -505,7 +505,7 @@ export default function DashboardPage() {
                 setDemoMode(false);
                 fetchRoomsAndTodaySchedules();
               }}
-              className="mb-2 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+              className="mb-2 text-xs font-medium text-[#14213D] hover:text-indigo-800"
             >
               Coba hubungkan ulang ke API Supabase
             </button>
@@ -515,7 +515,7 @@ export default function DashboardPage() {
         {/* Tab 1: Rooms */}
         {activeTab === "rooms" && (
           <div className="space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-[#E5E5E5] bg-white p-4 shadow-2xs">
               <div className="relative flex-1 max-w-md">
                 <IconSearch className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -523,19 +523,19 @@ export default function DashboardPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Cari kode ruang, mata kuliah, kelas, atau nama PJ..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-[#E5E5E5] bg-[#E5E5E5] pl-10 pr-4 py-2 text-sm text-[#000000] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1">
+                <div className="flex flex-wrap items-center gap-1 rounded-xl bg-[#E5E5E5] p-1">
                   <button
                     type="button"
                     onClick={() => setSelectedFloor("ALL")}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                       selectedFloor === "ALL"
-                        ? "bg-white text-slate-900 shadow-2xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[#000000] shadow-2xs"
+                        : "text-[#14213D] hover:text-[#000000]"
                     }`}
                   >
                     Semua Lantai
@@ -547,8 +547,8 @@ export default function DashboardPage() {
                       onClick={() => setSelectedFloor(String(floor))}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                         String(selectedFloor) === String(floor)
-                          ? "bg-white text-slate-900 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900"
+                          ? "bg-white text-[#000000] shadow-2xs"
+                          : "text-[#14213D] hover:text-[#000000]"
                       }`}
                     >
                       Lt. {floor}
@@ -559,7 +559,7 @@ export default function DashboardPage() {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#E5E5E5] px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none"
                 >
                   <option value="ALL">Semua Status</option>
                   <option value="AVAILABLE">Tersedia</option>
@@ -574,15 +574,15 @@ export default function DashboardPage() {
                 {[1, 2, 3, 4].map((n) => (
                   <div
                     key={n}
-                    className="h-52 rounded-2xl border border-slate-200 bg-white p-5 animate-pulse space-y-4"
+                    className="h-52 rounded-2xl border border-[#E5E5E5] bg-white p-5 animate-pulse space-y-4"
                   >
                     <div className="flex justify-between">
                       <div className="h-6 w-24 rounded-lg bg-slate-200" />
-                      <div className="h-5 w-20 rounded-full bg-slate-100" />
+                      <div className="h-5 w-20 rounded-full bg-[#E5E5E5]" />
                     </div>
                     <div className="space-y-2 pt-2">
-                      <div className="h-4 w-3/4 rounded bg-slate-100" />
-                      <div className="h-4 w-1/2 rounded bg-slate-100" />
+                      <div className="h-4 w-3/4 rounded bg-[#E5E5E5]" />
+                      <div className="h-4 w-1/2 rounded bg-[#E5E5E5]" />
                     </div>
                   </div>
                 ))}
@@ -605,7 +605,7 @@ export default function DashboardPage() {
                       setSelectedFloor("ALL");
                       setSelectedStatus("ALL");
                     }}
-                    className="mt-2 inline-flex rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                    className="mt-2 inline-flex rounded-xl bg-[#14213D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                   >
                     Reset Filter
                   </button>
@@ -681,7 +681,7 @@ export default function DashboardPage() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 mt-8">
+      <footer className="border-t border-[#E5E5E5] bg-white py-4 mt-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>FST-Spacetrack • Sistem Manajemen & Check-in Ruang Kuliah</p>
           <p>Penguncian otomatis berakhir dalam 15 menit tanpa verifikasi OCR</p>

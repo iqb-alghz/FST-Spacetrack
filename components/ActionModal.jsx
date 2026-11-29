@@ -80,19 +80,19 @@ function LockModalView({
   }
 
   return (
-    <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+    <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-[#E5E5E5] overflow-hidden">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5] bg-[#E5E5E5]/50">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14213D]/10 text-[#14213D]">
             <IconLock className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-black">
               {lockResult
                 ? "Ruangan Berhasil Dikunci"
                 : `Kunci Ruang ${room.room_code}`}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#14213D]/60">
               Lantai {room.floor}
               {room.room_name ? ` • ${room.room_name}` : ""}
             </p>
@@ -101,7 +101,7 @@ function LockModalView({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600 transition-colors"
+          className="rounded-lg p-1.5 text-[#14213D]/40 hover:bg-[#E5E5E5] hover:text-[#14213D] transition-colors"
           aria-label="Tutup modal"
         >
           <IconX className="w-5 h-5" />
@@ -123,33 +123,33 @@ function LockModalView({
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-sm">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#E5E5E5]/30 p-4 space-y-2.5 text-sm">
             <div className="flex justify-between gap-4">
-              <span className="text-slate-500">Mata Kuliah</span>
-              <span className="font-medium text-slate-900 text-right">
+              <span className="text-[#14213D]/60">Mata Kuliah</span>
+              <span className="font-medium text-black text-right">
                 {lockResult.room?.current_course}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-slate-500">Kelas</span>
-              <span className="font-medium text-slate-900">
+              <span className="text-[#14213D]/60">Kelas</span>
+              <span className="font-medium text-black">
                 {lockResult.room?.current_class}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-slate-500">Pengunci</span>
-              <span className="font-medium text-slate-900">
+              <span className="text-[#14213D]/60">Pengunci</span>
+              <span className="font-medium text-black">
                 {lockResult.room?.locked_by}
               </span>
             </div>
-            <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
-              <span className="text-xs font-mono text-slate-500 truncate">
+            <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+              <span className="text-xs font-mono text-[#14213D]/50 truncate">
                 Token: {lockResult.magic_token}
               </span>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-slate-700 border border-slate-200 hover:bg-slate-100 shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-[#14213D] border border-[#E5E5E5] hover:bg-[#E5E5E5] shrink-0"
               >
                 <IconCopy className="w-3.5 h-3.5" />
                 {copied ? "Tersalin!" : "Salin Link"}
@@ -161,7 +161,7 @@ function LockModalView({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+              className="flex-1 rounded-xl border border-[#E5E5E5] px-4 py-2.5 text-sm font-medium text-[#14213D] hover:bg-[#E5E5E5] transition-colors"
             >
               Kembali ke Dashboard
             </button>
@@ -170,7 +170,7 @@ function LockModalView({
                 lockResult.verify_url ||
                 `/verify?token=${lockResult.magic_token}`
               }
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors shadow-xs"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#14213D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14213D]/90 transition-colors shadow-xs"
             >
               Verifikasi Check-in
               <IconArrowRight className="w-4 h-4" />
@@ -179,8 +179,8 @@ function LockModalView({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="flex items-center gap-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 px-3.5 py-2.5 text-xs text-amber-900">
-            <IconClock className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-xl bg-[#FCA311]/10 border border-[#FCA311]/30 px-3.5 py-2.5 text-xs text-[#14213D]">
+            <IconClock className="w-4 h-4 text-[#FCA311] shrink-0" />
             <span>
               Penguncian berlaku <strong>15 menit</strong>. Jika tidak check-in
               di pintu ruangan, status otomatis kembali tersedia.
@@ -189,7 +189,7 @@ function LockModalView({
 
           {roomSchedules.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-[#14213D]/60">
                 Isi cepat dari jadwal hari ini di {room.room_code}:
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -201,13 +201,13 @@ function LockModalView({
                       setCourse(getScheduleCourse(sch));
                       setClassName(getScheduleClass(sch));
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#FCA311]/30 bg-[#FCA311]/5 px-2.5 py-1 text-xs font-medium text-[#14213D] hover:bg-[#FCA311]/15 transition-colors"
                   >
                     <span className="font-mono text-[11px]">
                       {formatTimeShort(sch.start_time)}
                     </span>
                     <span>• {getScheduleCourse(sch)}</span>
-                    <span className="text-indigo-500">
+                    <span className="text-[#14213D]/60">
                       ({getScheduleClass(sch)})
                     </span>
                   </button>
@@ -225,7 +225,7 @@ function LockModalView({
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#14213D] mb-1">
                 Mata Kuliah <span className="text-rose-500">*</span>
               </label>
               <input
@@ -233,14 +233,14 @@ function LockModalView({
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
                 placeholder="Contoh: Pemrograman Web"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-[#E5E5E5] px-3.5 py-2.5 text-sm text-black placeholder:text-[#14213D]/30 focus:border-[#FCA311] focus:outline-none focus:ring-2 focus:ring-[#FCA311]/20"
                 required
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#14213D] mb-1">
                   Kelas / Prodi <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -248,12 +248,12 @@ function LockModalView({
                   value={className}
                   onChange={(e) => setClassName(e.target.value)}
                   placeholder="Contoh: TI-4A"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-[#E5E5E5] px-3.5 py-2.5 text-sm text-black placeholder:text-[#14213D]/30 focus:border-[#FCA311] focus:outline-none focus:ring-2 focus:ring-[#FCA311]/20"
                   required
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#14213D] mb-1">
                   Nama Pengunci (PJ / Dosen){" "}
                   <span className="text-rose-500">*</span>
                 </label>
@@ -262,7 +262,7 @@ function LockModalView({
                   value={lockedBy}
                   onChange={(e) => setLockedBy(e.target.value)}
                   placeholder="Contoh: Ahmad (PJ)"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-[#E5E5E5] px-3.5 py-2.5 text-sm text-black placeholder:text-[#14213D]/30 focus:border-[#FCA311] focus:outline-none focus:ring-2 focus:ring-[#FCA311]/20"
                   required
                 />
               </div>
@@ -274,14 +274,14 @@ function LockModalView({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+              className="rounded-xl border border-[#E5E5E5] px-4 py-2.5 text-sm font-medium text-[#14213D] hover:bg-[#E5E5E5] transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#14213D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14213D]/90 disabled:opacity-60 transition-colors shadow-xs"
             >
               <IconLock className="w-4 h-4" />
               {submitting ? "Mengunci..." : "Kunci Ruangan 15 Menit"}
@@ -364,15 +364,15 @@ function DetailModalView({
   }
 
   return (
-    <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+    <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-[#E5E5E5] overflow-hidden">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5] bg-[#E5E5E5]/50">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white font-mono text-xs font-bold">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14213D] text-white font-mono text-xs font-bold">
             <IconDoor className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold font-mono text-slate-900">
+              <h2 className="text-base font-bold font-mono text-black">
                 {room.room_code}
               </h2>
               <span
@@ -384,7 +384,7 @@ function DetailModalView({
                 {statusMeta.label}
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#14213D]/60">
               Lantai {room.floor}
               {room.room_name ? ` • ${room.room_name}` : ""}
               {room.capacity ? ` • Kapasitas ${room.capacity} kursi` : ""}
@@ -394,7 +394,7 @@ function DetailModalView({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600 transition-colors"
+          className="rounded-lg p-1.5 text-[#14213D]/40 hover:bg-[#E5E5E5] hover:text-[#14213D] transition-colors"
           aria-label="Tutup detail"
         >
           <IconX className="w-5 h-5" />
@@ -410,13 +410,13 @@ function DetailModalView({
         )}
 
         {room.status !== "AVAILABLE" ? (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div className="rounded-xl border border-[#E5E5E5] bg-[#E5E5E5]/30 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#14213D]/60">
                 Informasi Penggunaan Saat Ini
               </span>
               {remaining && !remaining.expired && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-mono font-semibold text-amber-800">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FCA311]/15 px-2.5 py-0.5 text-xs font-mono font-semibold text-[#14213D]">
                   <IconClock className="w-3.5 h-3.5" />
                   {remaining.formatted}
                 </span>
@@ -424,28 +424,28 @@ function DetailModalView({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
               <div>
-                <p className="text-xs text-slate-500">Mata Kuliah</p>
-                <p className="font-semibold text-slate-900">
+                <p className="text-xs text-[#14213D]/60">Mata Kuliah</p>
+                <p className="font-semibold text-black">
                   {room.current_course || "-"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Kelas</p>
-                <p className="font-semibold text-slate-900">
+                <p className="text-xs text-[#14213D]/60">Kelas</p>
+                <p className="font-semibold text-black">
                   {room.current_class || "-"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Pengguna / PJ</p>
-                <p className="font-semibold text-slate-900">
+                <p className="text-xs text-[#14213D]/60">Pengguna / PJ</p>
+                <p className="font-semibold text-black">
                   {room.locked_by || "-"}
                 </p>
               </div>
             </div>
 
             {room.status === "LOCKED" && (
-              <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-slate-600">
+              <div className="pt-2 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-[#14213D]/70">
                   Menunggu foto plakat pintu untuk konfirmasi masuk.
                 </span>
                 <Link
@@ -454,7 +454,7 @@ function DetailModalView({
                       ? `/verify?token=${encodeURIComponent(verifyToken)}`
                       : "/verify"
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#14213D] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14213D]/90"
                 >
                   Lanjut Verifikasi
                   <IconArrowRight className="w-3.5 h-3.5" />
@@ -475,7 +475,7 @@ function DetailModalView({
             <button
               type="button"
               onClick={() => onSwitchToLock(room)}
-              className="shrink-0 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="shrink-0 rounded-xl bg-[#14213D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#14213D]/90"
             >
               Kunci Ruangan
             </button>
@@ -483,30 +483,30 @@ function DetailModalView({
         )}
 
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14213D]/60">
             <IconCalendar className="w-4 h-4" />
             <span>Jadwal Hari Ini ({room.room_code})</span>
           </div>
           {roomSchedules.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 p-3.5 text-xs text-slate-500">
+            <p className="rounded-xl border border-dashed border-[#E5E5E5] p-3.5 text-xs text-[#14213D]/50">
               Tidak ada jadwal reguler tercatat untuk ruangan ini hari ini.
             </p>
           ) : (
-            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
+            <div className="divide-y divide-[#E5E5E5] rounded-xl border border-[#E5E5E5] overflow-hidden">
               {roomSchedules.map((sch) => (
                 <div
                   key={sch.id}
                   className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs bg-white"
                 >
                   <div>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-black">
                       {getScheduleCourse(sch)}
                     </p>
-                    <p className="text-slate-500">
+                    <p className="text-[#14213D]/60">
                       Kelas {getScheduleClass(sch)}
                     </p>
                   </div>
-                  <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-1 rounded-md shrink-0">
+                  <span className="font-mono font-medium text-[#14213D] bg-[#E5E5E5] px-2 py-1 rounded-md shrink-0">
                     {formatTimeShort(sch.start_time)} -{" "}
                     {formatTimeShort(sch.end_time)}
                   </span>
@@ -517,14 +517,14 @@ function DetailModalView({
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14213D]/60">
             <IconHistory className="w-4 h-4" />
             <span>Riwayat Check-in Terbaru</span>
           </div>
           {loadingCheckins ? (
-            <p className="text-xs text-slate-400">Memuat riwayat...</p>
+            <p className="text-xs text-[#14213D]/30">Memuat riwayat...</p>
           ) : checkins.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 p-3.5 text-xs text-slate-500">
+            <p className="rounded-xl border border-dashed border-[#E5E5E5] p-3.5 text-xs text-[#14213D]/50">
               Belum ada riwayat check-in untuk {room.room_code}.
             </p>
           ) : (
@@ -532,18 +532,18 @@ function DetailModalView({
               {checkins.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E5E5] bg-[#E5E5E5]/30 px-3.5 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-black">
                       {c.verified_by}
                     </p>
-                    <p className="text-slate-500 font-mono text-[11px]">
+                    <p className="text-[#14213D]/50 font-mono text-[11px]">
                       OCR: &ldquo;{c.ocr_raw_text}&rdquo;
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-slate-600 font-medium">
+                    <p className="text-[#14213D] font-medium">
                       {formatDateTimeID(c.verified_at)}
                     </p>
                     {c.confidence_score !== null &&
@@ -560,7 +560,7 @@ function DetailModalView({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/70">
+      <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-[#E5E5E5] bg-[#E5E5E5]/50">
         {room.status !== "AVAILABLE" ? (
           confirmRelease ? (
             <div className="flex flex-wrap items-center justify-between w-full gap-2">
@@ -572,7 +572,7 @@ function DetailModalView({
                   type="button"
                   onClick={() => setConfirmRelease(false)}
                   disabled={releasing}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-lg border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-medium text-[#14213D] hover:bg-[#E5E5E5]"
                 >
                   Batal
                 </button>
@@ -601,7 +601,7 @@ function DetailModalView({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                className="rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-medium text-[#14213D] hover:bg-[#E5E5E5]"
               >
                 Tutup
               </button>
@@ -611,7 +611,7 @@ function DetailModalView({
           <button
             type="button"
             onClick={onClose}
-            className="ml-auto rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="ml-auto rounded-xl border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-medium text-[#14213D] hover:bg-[#E5E5E5]"
           >
             Tutup
           </button>
@@ -640,7 +640,7 @@ export default function ActionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#14213D]/60 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
     >

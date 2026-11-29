@@ -19,11 +19,11 @@ export default function Navbar({
             alt="FST-Spacetrack"
             className="h-14 w-auto object-contain mix-blend-multiply"
           />
-          {demoMode && (
+      
             <span className="rounded-full bg-[#FCA311] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#14213D]">
               Simulasi
             </span>
-          )}
+        
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
